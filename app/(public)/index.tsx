@@ -3,7 +3,7 @@ import {SignIn} from "@/components/clerk/SignIn";
 
 const Index = () => {
     return (
-        <SignIn signUpUrl={"/sign-up"} scheme={"numaflux"}/>
+        <SignIn signUpUrl={"/sign-up"} scheme={"numaflux"} homeUrl={"(protected)"}/>
     );
 };
 

@@ -8,12 +8,13 @@ const Index = () => {
                 flex: 1,
                 justifyContent: "center",
                 alignItems: "center",
+                backgroundColor: "#000"
             }}
         >
             <Text>
                 Protected
             </Text>
-            <SignOutButton/>
+
         </View>
     );
 };

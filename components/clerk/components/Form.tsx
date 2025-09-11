@@ -1,4 +1,7 @@
 import { Text, View, StyleSheet } from "react-native"
+import {Gradient} from "@/components/gradient";
+
+
 
 interface FormProps {
   title: string
@@ -9,7 +12,9 @@ interface FormProps {
 
 export function Form({ title, subtitle, children, headerChildren }: FormProps) {
   return (
+      <>
     <View style={styles.container}>
+        <Gradient position={"top"} isSpeaking={false}/>
       <View style={styles.contentWrapper}>
         <View style={styles.headerContainer}>
           <Text style={styles.headerTitle}>{title}</Text>
@@ -21,6 +26,8 @@ export function Form({ title, subtitle, children, headerChildren }: FormProps) {
         </View>
       </View>
     </View>
+
+      </>
   )
 }
 
@@ -29,7 +36,7 @@ export default Form
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: "#000",
     justifyContent: "center",
   },
   contentWrapper: {
@@ -41,7 +48,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#ffffff",
+    // backgroundColor: "#ffa324",
   },
   headerTitle: {
     fontSize: 32,
@@ -60,7 +67,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   formContainer: {
-    backgroundColor: "#ffffff",
+    // backgroundColor: "#ffffff",
     paddingHorizontal: 24,
     paddingTop: 20,
     paddingBottom: 20,
