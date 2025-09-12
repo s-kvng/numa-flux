@@ -35,7 +35,14 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone for AI voice conversation"
+        }
+      ],
+      ["@livekit/react-native-expo-plugin"]
     ],
     "experiments": {
       "typedRoutes": true
