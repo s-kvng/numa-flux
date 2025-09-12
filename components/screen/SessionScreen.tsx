@@ -1,8 +1,10 @@
 import {Button, Text, View} from "react-native";
 import {useConversation} from "@elevenlabs/react-native";
+import {useUser} from "@clerk/clerk-expo";
 
 const SessionScreen = () => {
 
+    const {user} = useUser();
     const conversation = useConversation({
         onConnect: () => console.log('Connected to conversation'),
         onDisconnect: () => console.log('Disconnected from conversation'),
@@ -21,7 +23,7 @@ const SessionScreen = () => {
             await conversation.startSession({
                 agentId: process.env.EXPO_PUBLIC_AGENT_ID,
                 dynamicVariables:{
-                    username: "User",
+                    username: user?.username ?? "Nathan",
                     session_title: "Test",
                     session_description: "Tester",
                 }
