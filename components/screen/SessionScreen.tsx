@@ -1,14 +1,16 @@
 import { ScrollView, Text, View} from "react-native";
 import {useConversation} from "@elevenlabs/react-native";
 import {useUser} from "@clerk/clerk-expo";
-import {useLocalSearchParams} from "expo-router";
+import {router, useLocalSearchParams} from "expo-router";
 import {sessions} from "@/utils/sessions";
 import {Gradient} from "@/components/gradient";
 import Button from "@/components/Button";
 import {useState} from "react";
 import * as Brightness from 'expo-brightness';
+import {useRouter} from "expo-router";
 
 const SessionScreen = () => {
+    const router = useRouter();
 
     const {user} = useUser();
     const {sessionId} = useLocalSearchParams();
@@ -66,7 +68,11 @@ const SessionScreen = () => {
 
     const endConversation =  async () => {
         try{
-            await conversation.endSession()
+            await conversation.endSession();
+            router.push({
+                pathname: "/summary",
+                params: {conversationId}
+            })
         }catch (error) {
             console.log(error);
         }
